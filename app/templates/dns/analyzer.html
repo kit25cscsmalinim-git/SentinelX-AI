@@ -1,0 +1,148 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+DNS Security Analyzer
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-body">
+
+            <h2>🌐 DNS Security Analyzer</h2>
+
+            <form method="POST">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="mb-3 mt-4">
+
+                    <input
+                        type="text"
+                        class="form-control form-control-lg"
+                        name="domain"
+                        placeholder="Enter Domain (example.com)"
+                        required>
+
+                </div>
+
+                <button class="btn btn-primary">
+
+                    Analyze DNS
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% if result %}
+
+    <div class="card shadow-lg mt-5 border-0">
+
+        <div class="card-header bg-dark text-white">
+
+            <h3>DNS Security Report</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th>Domain</th>
+                    <td>{{ result.domain }}</td>
+                </tr>
+
+                <tr>
+                    <th>A Records</th>
+                    <td>{{ result.a|join(', ') if result.a else 'None' }}</td>
+                </tr>
+
+                <tr>
+                    <th>AAAA Records</th>
+                    <td>{{ result.aaaa|join(', ') if result.aaaa else 'None' }}</td>
+                </tr>
+
+                <tr>
+                    <th>MX Records</th>
+                    <td>{{ result.mx|join(', ') if result.mx else 'None' }}</td>
+                </tr>
+
+                <tr>
+                    <th>Name Servers</th>
+                    <td>{{ result.ns|join(', ') if result.ns else 'None' }}</td>
+                </tr>
+
+                <tr>
+                    <th>SPF</th>
+                    <td>{{ "✅ Configured" if result.spf else "❌ Missing" }}</td>
+                </tr>
+
+                <tr>
+                    <th>DMARC</th>
+                    <td>{{ "✅ Configured" if result.dmarc else "❌ Missing" }}</td>
+                </tr>
+
+                <tr>
+                    <th>DKIM</th>
+                    <td>{{ "✅ Detected" if result.dkim else "❌ Not Found" }}</td>
+                </tr>
+
+                <tr>
+                    <th>Security Score</th>
+                    <td>{{ result.score }}/100</td>
+                </tr>
+
+                <tr>
+                    <th>Risk Level</th>
+                    <td>{{ result.risk }}</td>
+                </tr>
+
+            </table>
+
+            <h4 class="mt-4">
+
+                🤖 AI Recommendations
+
+            </h4>
+
+            {% if result.recommendations %}
+
+            <ul>
+
+                {% for rec in result.recommendations %}
+
+                <li>{{ rec }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% else %}
+
+            <div class="alert alert-success">
+
+                Excellent DNS configuration.
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

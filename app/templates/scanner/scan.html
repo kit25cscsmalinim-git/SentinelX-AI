@@ -1,0 +1,880 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Website Security Scanner
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-5">
+
+<div class="row justify-content-center">
+
+<div class="col-xl-11">
+
+<!-- ================= HERO ================= -->
+
+<div class="card dashboard-card border-0 shadow-lg mb-5">
+
+<div class="card-body p-5">
+
+<div class="row align-items-center">
+
+<div class="col-lg-8">
+
+<span class="badge bg-primary fs-6 mb-3">
+
+🛡 AI Powered Cybersecurity
+
+</span>
+
+<h1 class="display-4 fw-bold mb-3">
+
+Website Security Scanner
+
+</h1>
+
+<p class="lead text-secondary">
+
+Scan any website and analyze its HTTPS configuration,
+security headers, server information and receive
+AI-powered security recommendations.
+
+</p>
+
+</div>
+
+<div class="col-lg-4 text-center">
+
+<div class="hero-shield">
+
+🛡
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= SCANNER ================= -->
+
+<div class="card dashboard-card border-0 shadow-lg">
+
+<div class="card-body p-5">
+
+<h3 class="fw-bold mb-4">
+
+🌐 Scan Target
+
+</h3>
+
+<form method="POST">
+
+<input
+type="hidden"
+name="csrf_token"
+value="{{ csrf_token() }}">
+
+<div class="row g-3">
+
+<div class="col-lg-10">
+
+<input
+
+type="text"
+
+name="url"
+
+class="form-control scanner-input"
+
+placeholder="https://example.com"
+
+required>
+
+</div>
+
+<div class="col-lg-2 d-grid">
+
+<button
+type="submit"
+class="btn btn-primary scanner-btn">
+
+<i class="bi bi-search"></i>
+
+Analyze
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+<hr class="my-5">
+
+<div class="row text-center g-4">
+
+<div class="col-md-3">
+
+<div class="feature-box">
+
+🔒
+
+<h5>
+
+SSL
+
+</h5>
+
+<p>
+
+Certificate Validation
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="feature-box">
+
+🛡
+
+<h5>
+
+Headers
+
+</h5>
+
+<p>
+
+HTTP Security
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="feature-box">
+
+🤖
+
+<h5>
+
+AI
+
+</h5>
+
+<p>
+
+Recommendations
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="feature-box">
+
+📄
+
+<h5>
+
+Reports
+
+</h5>
+
+<p>
+
+Professional PDF
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% if result %}
+{% if result.error %}
+
+<div class="alert alert-danger mt-4 shadow">
+
+<i class="bi bi-exclamation-triangle-fill"></i>
+
+{{ result.error }}
+
+</div>
+
+{% else %}
+
+<!-- ================= RESULTS ================= -->
+
+<div class="card dashboard-card border-0 shadow-lg mt-5">
+
+<div class="card-body p-5">
+
+<div class="row">
+
+<!-- SCORE -->
+
+<div class="col-lg-4 text-center">
+
+<div class="score-circle">
+
+<h1>
+
+{{ result.score }}
+
+</h1>
+
+<span>/100</span>
+
+</div>
+
+{% if result.score >= 80 %}
+
+<span class="badge bg-success fs-6 mt-4">
+
+🟢 LOW RISK
+
+</span>
+
+{% elif result.score >= 50 %}
+
+<span class="badge bg-warning text-dark fs-6 mt-4">
+
+🟡 MEDIUM RISK
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger fs-6 mt-4">
+
+🔴 HIGH RISK
+
+</span>
+
+{% endif %}
+
+</div>
+
+<!-- SECURITY OVERVIEW -->
+
+<div class="col-lg-8">
+
+<h3 class="fw-bold mb-4">
+
+Security Overview
+
+</h3>
+
+<div class="row g-3">
+
+<div class="col-md-6">
+
+<div class="status-card">
+
+🔒 HTTPS
+
+<strong>{{ result.https }}</strong>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="status-card">
+
+🌐 Status
+
+<strong>{{ result.status }}</strong>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="status-card">
+
+💻 Server
+
+<strong>{{ result.server }}</strong>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="status-card">
+
+🛡 HSTS
+
+<strong>{{ result.hsts }}</strong>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="status-card">
+
+📄 CSP
+
+<strong>{{ result.csp }}</strong>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="status-card">
+
+🧱 X-Frame
+
+<strong>{{ result.xframe }}</strong>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="status-card">
+
+📦 X-Content
+
+<strong>{{ result.xcontent }}</strong>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+{% if recommendations %}
+
+<!-- ================= AI RECOMMENDATIONS ================= -->
+
+<div class="card dashboard-card border-0 shadow-lg mt-5">
+
+<div class="card-header bg-transparent border-0 pt-4">
+
+<h3 class="fw-bold">
+
+🤖 AI Security Recommendations
+
+</h3>
+
+<p class="text-secondary">
+
+Personalized recommendations generated from your website scan.
+
+</p>
+
+</div>
+
+<div class="card-body">
+
+<div class="row g-4">
+
+{% for item in recommendations %}
+
+<div class="col-lg-6">
+
+<div class="recommendation-card
+
+{% if item.level == 'High' %}
+recommendation-danger
+{% elif item.level == 'Medium' %}
+recommendation-warning
+{% elif item.level == 'Low' %}
+recommendation-info
+{% else %}
+recommendation-success
+{% endif %}
+">
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+<h5 class="fw-bold mb-0">
+
+{{ item.title }}
+
+</h5>
+
+<span class="badge
+
+{% if item.level == 'High' %}
+bg-danger
+{% elif item.level == 'Medium' %}
+bg-warning text-dark
+{% elif item.level == 'Low' %}
+bg-info
+{% else %}
+bg-success
+{% endif %}
+">
+
+{{ item.level }}
+
+</span>
+
+</div>
+
+<p class="mb-0">
+
+{{ item.message }}
+
+</p>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+{% if ai_report %}
+
+<!-- ================= AI SECURITY ADVISOR ================= -->
+
+<div class="card dashboard-card border-0 shadow-lg mt-5">
+
+<div class="card-header bg-transparent border-0 pt-4">
+
+<div class="d-flex justify-content-between align-items-center">
+
+<div>
+
+<h3 class="fw-bold">
+
+🧠 AI Security Advisor
+
+</h3>
+
+<p class="text-secondary">
+
+Executive security assessment generated by SentinelX AI
+
+</p>
+
+</div>
+
+<span class="badge bg-primary fs-6">
+
+{{ ai_report.overall }}
+
+</span>
+
+</div>
+
+</div>
+
+<div class="card-body">
+
+<div class="advisor-banner mb-4">
+
+<div>
+
+<h4>
+
+Overall Security Rating
+
+</h4>
+
+<p>
+
+{{ ai_report.overall }}
+
+</p>
+
+</div>
+
+<div>
+
+🤖
+
+</div>
+
+</div>
+
+<div class="row g-4">
+
+{% for item in ai_report.recommendations %}
+
+<div class="col-lg-6">
+
+<div class="advisor-card">
+
+<div class="advisor-priority
+
+{% if item.priority=="Critical" %}
+
+priority-critical
+
+{% elif item.priority=="High" %}
+
+priority-high
+
+{% elif item.priority=="Medium" %}
+
+priority-medium
+
+{% else %}
+
+priority-low
+
+{% endif %}
+
+">
+
+{{ item.priority }}
+
+</div>
+
+<div class="mt-3">
+
+<p class="mb-0">
+
+{{ item.message }}
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endif %}
+<!-- ================= SECURITY SUMMARY ================= -->
+
+<div class="card dashboard-card border-0 shadow-lg mt-5">
+
+<div class="card-header bg-transparent border-0 pt-4">
+
+<h3 class="fw-bold">
+
+🛡 Security Summary
+
+</h3>
+
+<p class="text-secondary">
+
+Quick overview of the website's security posture.
+
+</p>
+
+</div>
+
+<div class="card-body">
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<div class="summary-card">
+
+<div class="summary-icon">🔒</div>
+
+<h5>HTTPS</h5>
+
+<span class="{% if result.https == 'Enabled' or result.https == 'Yes' %}text-success{% else %}text-danger{% endif %}">
+{{ result.https }}
+</span>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="summary-card">
+
+<div class="summary-icon">🛡</div>
+
+<h5>HSTS</h5>
+
+<span>{{ result.hsts }}</span>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="summary-card">
+
+<div class="summary-icon">📄</div>
+
+<h5>CSP</h5>
+
+<span>{{ result.csp }}</span>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="summary-card">
+
+<div class="summary-icon">🧱</div>
+
+<h5>X-Frame</h5>
+
+<span>{{ result.xframe }}</span>
+
+</div>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<h4 class="mb-3">
+
+🎯 Security Grade
+
+</h4>
+
+{% if result.score >= 90 %}
+
+<div class="grade-box grade-a">A+</div>
+
+{% elif result.score >= 80 %}
+
+<div class="grade-box grade-b">A</div>
+
+{% elif result.score >= 70 %}
+
+<div class="grade-box grade-c">B</div>
+
+{% elif result.score >= 50 %}
+
+<div class="grade-box grade-d">C</div>
+
+{% else %}
+
+<div class="grade-box grade-f">F</div>
+
+{% endif %}
+
+</div>
+
+<div class="col-lg-6">
+
+<h4 class="mb-3">
+
+⚠ Threat Level
+
+</h4>
+
+<div class="progress mb-3" style="height:28px;">
+
+<div
+
+class="progress-bar
+
+{% if result.score >=80 %}
+
+bg-success
+
+{% elif result.score>=50 %}
+
+bg-warning
+
+{% else %}
+
+bg-danger
+
+{% endif %}"
+
+style="width: {{ result.score }}%;">
+
+{{ result.score }}%
+
+</div>
+
+</div>
+
+<p class="text-secondary">
+
+Overall website protection based on
+SSL, headers and AI analysis.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<!-- ================= ACTION CENTER ================= -->
+
+<div class="card dashboard-card border-0 shadow-lg mt-5">
+
+<div class="card-header bg-transparent border-0 pt-4">
+
+<h3 class="fw-bold">
+
+⚡ Security Actions
+
+</h3>
+
+<p class="text-secondary">
+
+Continue your security investigation using SentinelX AI.
+
+</p>
+
+</div>
+
+<div class="card-body">
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<a href="{{ url_for('history.home') }}" class="btn btn-primary w-100 action-btn">
+
+<i class="bi bi-clock-history fs-3 d-block mb-2"></i>
+
+View Scan History
+
+</a>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<a href="{{ url_for('deep_scan.home') }}" class="btn btn-success w-100 action-btn">
+
+<i class="bi bi-shield-check fs-3 d-block mb-2"></i>
+
+Deep Scan
+
+</a>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<a href="{{ url_for('history.home') }}" class="btn btn-warning w-100 action-btn">
+
+<i class="bi bi-clock-history fs-3 d-block mb-2"></i>
+
+History
+
+</a>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<a href="{{ url_for('scanner.scan') }}" class="btn btn-info w-100 action-btn">
+
+<i class="bi bi-arrow-repeat fs-3 d-block mb-2"></i>
+
+Scan Again
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<div class="card dashboard-card border-0 shadow-lg mt-5">
+
+<div class="card-body text-center p-5">
+
+<div style="font-size:70px;">
+
+✅
+
+</div>
+
+<h2 class="fw-bold mt-3">
+
+Website Scan Completed Successfully
+
+</h2>
+
+<p class="text-secondary">
+
+SentinelX AI has completed all available security checks.
+
+Review the recommendations above to improve your website's security posture.
+
+</p>
+
+</div>
+
+</div>
+{% endif %}
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

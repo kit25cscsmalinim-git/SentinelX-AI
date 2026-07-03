@@ -1,0 +1,153 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+SSL Analyzer
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="text-center mb-5 fade-in">
+
+<div style="font-size:70px;">
+🔒
+</div>
+
+<h2 class="fw-bold">
+
+SSL Certificate Analyzer
+
+</h2>
+
+<p class="text-muted">
+
+Analyze SSL certificates, issuers, expiration dates and encryption details.
+
+</p>
+
+</div>
+
+<form method="POST">
+
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="{{ csrf_token() }}">
+
+
+<div class="card border-0 shadow-lg mb-5">
+
+<div class="card-body p-4">
+
+<div class="input-group">
+
+<input
+type="text"
+name="url"
+class="form-control"
+placeholder="example.com"
+required>
+
+<button
+class="btn btn-primary">
+
+Analyze
+
+</button>
+
+</div>
+
+</form>
+</div>
+
+</div>
+
+{% if result %}
+
+{% if result.valid %}
+
+<div class="card dashboard-card shadow-lg border-0 fade-in"></div>
+
+<div class="card-body">
+<div class="text-center mb-4">
+
+<span class="badge bg-success fs-5">
+
+SSL VALID
+
+</span>
+
+</div>
+
+<table class="table table-hover align-middle"></table>
+
+<tr>
+
+<th>Domain</th>
+
+<td>{{ result.subject }}</td>
+
+</tr>
+
+<tr>
+
+<th>Issued By</th>
+
+<td>{{ result.issuer }}</td>
+
+</tr>
+
+<tr>
+
+<th>Version</th>
+
+<td>{{ result.version }}</td>
+
+</tr>
+
+<tr>
+
+<th>Serial Number</th>
+
+<td>{{ result.serial }}</td>
+
+</tr>
+
+<tr>
+
+<th>Expires On</th>
+
+<td>{{ result.expires }}</td>
+
+</tr>
+
+<tr>
+
+<th>Days Remaining</th>
+
+<td>{{ result.days_left }}</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-danger shadow-lg"></div>
+
+{{ result.error }}
+
+</div>
+
+{% endif %}
+
+{% endif %}
+
+</div>
+
+{% endblock %}

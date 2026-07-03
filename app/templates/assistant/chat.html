@@ -1,0 +1,81 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+AI Security Assistant
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-body">
+
+            <h2>🤖 SentinelX AI Security Assistant</h2>
+
+            <p class="text-muted">
+                Ask cybersecurity questions and get instant explanations.
+            </p>
+
+            <form method="POST">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}">
+
+                <textarea
+                    class="form-control mb-3"
+                    rows="4"
+                    name="question"
+                    placeholder="Example: What is SQL Injection?"
+                    required>{{ question }}</textarea>
+
+                <button class="btn btn-primary">
+
+                    Ask AI
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% if answer %}
+
+    <div class="card shadow-lg mt-5 border-0">
+
+        <div class="card-header bg-dark text-white">
+
+            🤖 AI Response
+
+        </div>
+
+        <div class="card-body">
+
+            <h5>Your Question</h5>
+
+            <p>{{ question }}</p>
+
+            <hr>
+
+            <h5>Answer</h5>
+
+            <div class="alert alert-info">
+
+                {{ answer }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

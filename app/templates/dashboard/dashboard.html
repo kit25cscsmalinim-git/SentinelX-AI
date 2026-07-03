@@ -1,0 +1,893 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+<!-- ================= HEADER ================= -->
+
+<div class="row align-items-center mb-4">
+
+    <div class="col-lg-8">
+
+        <h1 class="fw-bold display-6 mb-1">
+            🛡 SentinelX AI Dashboard
+        </h1>
+
+        <p class="text-secondary fs-5">
+            Welcome back,
+            <span class="text-info fw-bold">
+                {{ current_user.username }}
+            </span>
+        </p>
+
+    </div>
+
+    <div class="col-lg-4 text-lg-end">
+
+        <div class="badge bg-success p-3 fs-6">
+
+            ● System Status :
+            Secure
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= STATISTICS ================= -->
+
+<div class="row g-4 mb-5">
+
+<div class="col-xl-3 col-md-6">
+
+<div class="card dashboard-card h-100">
+
+<div class="card-body">
+
+<div class="d-flex justify-content-between">
+
+<div>
+
+<p class="text-secondary mb-1">
+
+Total Scans
+
+</p>
+
+<h2>{{ total_scans }}</h2>
+
+</div>
+
+<div class="display-5">
+
+🌐
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-xl-3 col-md-6">
+
+<div class="card dashboard-card h-100">
+
+<div class="card-body">
+
+<div class="d-flex justify-content-between">
+
+<div>
+
+<p class="text-secondary">
+
+Safe Websites
+
+</p>
+
+<h2 class="text-success">
+
+{{ safe }}
+
+</h2>
+
+</div>
+
+<div class="display-5">
+
+🟢
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-xl-3 col-md-6">
+
+<div class="card dashboard-card h-100">
+
+<div class="card-body">
+
+<div class="d-flex justify-content-between">
+
+<div>
+
+<p class="text-secondary">
+
+High Risk
+
+</p>
+
+<h2 class="text-danger">
+
+{{ high }}
+
+</h2>
+
+</div>
+
+<div class="display-5">
+
+🔴
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-xl-3 col-md-6">
+
+<div class="card dashboard-card h-100">
+
+<div class="card-body">
+
+<div class="d-flex justify-content-between">
+
+<div>
+
+<p class="text-secondary">
+
+AI Score
+
+</p>
+
+<h2 class="text-info">
+
+{{ avg_score }}%
+
+</h2>
+
+</div>
+
+<div class="display-5">
+
+🤖
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<!-- ================= CHARTS ================= -->
+
+<div class="row g-4 mb-5">
+
+    <div class="col-lg-8">
+
+        <div class="card dashboard-card h-100">
+
+            <div class="card-header bg-transparent border-0 pt-4">
+
+                <h4 class="fw-bold">
+                    📈 Security Score Trend
+                </h4>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="scoreChart" height="120"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card dashboard-card h-100">
+
+            <div class="card-header bg-transparent border-0 pt-4">
+
+                <h4 class="fw-bold">
+
+                    🥧 Risk Distribution
+
+                </h4>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="riskChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= AI PANEL ================= -->
+
+<div class="row mb-5">
+
+<div class="col-lg-8">
+
+<div class="card dashboard-card">
+
+<div class="card-body">
+
+<h3 class="mb-3">
+
+🤖 AI Security Summary
+
+</h3>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<div class="alert alert-success">
+
+✔ SSL configuration detected
+
+</div>
+
+<div class="alert alert-info">
+
+✔ Headers successfully analyzed
+
+</div>
+
+<div class="alert alert-warning">
+
+⚠ Review CSP & HSTS policies
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<h5 class="mb-3">
+
+Security Rating
+
+</h5>
+
+<div class="progress mb-4" style="height:20px;">
+
+<div class="progress-bar bg-success"
+
+style="width: {{ avg_score }}%;">
+
+{{ avg_score }}%
+
+</div>
+
+</div>
+
+<p class="text-secondary">
+
+SentinelX AI recommends enabling every
+HTTP security header and performing
+weekly vulnerability scans.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-4">
+
+<div class="card dashboard-card h-100">
+
+<div class="card-body">
+
+<h3 class="mb-4">
+
+⚡ Quick Status
+
+</h3>
+
+<ul class="list-group list-group-flush">
+
+<li class="list-group-item bg-transparent text-light">
+
+🟢 Malware Engine Ready
+
+</li>
+
+<li class="list-group-item bg-transparent text-light">
+
+🟢 SSL Analyzer Online
+
+</li>
+
+<li class="list-group-item bg-transparent text-light">
+
+🟢 WHOIS Service Ready
+
+</li>
+
+<li class="list-group-item bg-transparent text-light">
+
+🟢 DNS Resolver Active
+
+</li>
+
+<li class="list-group-item bg-transparent text-light">
+
+🟢 AI Assistant Online
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<!-- ================= QUICK ACTIONS ================= -->
+
+<div class="row mb-5">
+
+<div class="col-12">
+
+<div class="card dashboard-card">
+
+<div class="card-header bg-transparent border-0 pt-4">
+
+<h3 class="fw-bold">
+
+⚡ Quick Actions
+
+</h3>
+
+<p class="text-secondary">
+
+Launch any SentinelX AI security module with one click.
+
+</p>
+
+</div>
+
+<div class="card-body">
+
+<div class="row g-4">
+
+<!-- Website Scanner -->
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+
+<a href="{{ url_for('scanner.scan') }}" class="text-decoration-none">
+
+<div class="quick-card">
+
+<div class="quick-icon">🌐</div>
+
+<h5>Website Scanner</h5>
+
+<p>Analyze website security</p>
+
+</div>
+
+</a>
+
+</div>
+
+<!-- Malware -->
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+
+<a href="{{ url_for('malware.home') }}" class="text-decoration-none">
+
+<div class="quick-card">
+
+<div class="quick-icon">🦠</div>
+
+<h5>Malware</h5>
+
+<p>Inspect suspicious files</p>
+
+</div>
+
+</a>
+
+</div>
+
+<!-- SSL -->
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+
+<a href="{{ url_for('ssl.home') }}" class="text-decoration-none">
+
+<div class="quick-card">
+
+<div class="quick-icon">🔒</div>
+
+<h5>SSL Analyzer</h5>
+
+<p>Certificate inspection</p>
+
+</div>
+
+</a>
+
+</div>
+
+<!-- WHOIS -->
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+
+<a href="{{ url_for('whois.home') }}" class="text-decoration-none">
+
+<div class="quick-card">
+
+<div class="quick-icon">🌍</div>
+
+<h5>WHOIS</h5>
+
+<p>Domain information</p>
+
+</div>
+
+</a>
+
+</div>
+
+<!-- DNS -->
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+
+<a href="{{ url_for('dns.home') }}" class="text-decoration-none">
+
+<div class="quick-card">
+
+<div class="quick-icon">📡</div>
+
+<h5>DNS</h5>
+
+<p>DNS records analysis</p>
+
+</div>
+
+</a>
+
+</div>
+
+<!-- Port -->
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+
+<a href="{{ url_for('port.home') }}" class="text-decoration-none">
+
+<div class="quick-card">
+
+<div class="quick-icon">🚪</div>
+
+<h5>Port Scanner</h5>
+
+<p>Discover open ports</p>
+
+</div>
+
+</a>
+
+</div>
+
+<!-- WAF -->
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+
+<a href="{{ url_for('waf.home') }}" class="text-decoration-none">
+
+<div class="quick-card">
+
+<div class="quick-icon">🛡</div>
+
+<h5>WAF Detector</h5>
+
+<p>Firewall detection</p>
+
+</div>
+
+</a>
+
+</div>
+
+<!-- Password -->
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+
+<a href="{{ url_for('password.home') }}" class="text-decoration-none">
+
+<div class="quick-card">
+
+<div class="quick-icon">🔑</div>
+
+<h5>Password</h5>
+
+<p>Password strength</p>
+
+</div>
+
+</a>
+
+</div>
+
+<!-- Headers -->
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+
+<a href="{{ url_for('headers.home') }}" class="text-decoration-none">
+
+<div class="quick-card">
+
+<div class="quick-icon">📋</div>
+
+<h5>Headers</h5>
+
+<p>HTTP security headers</p>
+
+</div>
+
+</a>
+
+</div>
+
+<!-- Email -->
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+
+<a href="{{ url_for('email_security.home') }}" class="text-decoration-none">
+
+<div class="quick-card">
+
+<div class="quick-icon">📧</div>
+
+<h5>Email Security</h5>
+
+<p>SPF • DKIM • DMARC</p>
+
+</div>
+
+</a>
+
+</div>
+
+<!-- CVE -->
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+
+<a href="{{ url_for('cve.home') }}" class="text-decoration-none">
+
+<div class="quick-card">
+
+<div class="quick-icon">🐞</div>
+
+<h5>CVE Lookup</h5>
+
+<p>Known vulnerabilities</p>
+
+</div>
+
+</a>
+
+</div>
+
+<!-- AI -->
+
+<div class="col-lg-3 col-md-4 col-sm-6">
+
+<a href="{{ url_for('assistant.home') }}" class="text-decoration-none">
+
+<div class="quick-card">
+
+<div class="quick-icon">🤖</div>
+
+<h5>AI Assistant</h5>
+
+<p>Cybersecurity assistant</p>
+
+</div>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<!-- ================= RECENT SCANS ================= -->
+
+<div class="row">
+
+<div class="col-lg-12">
+
+<div class="card dashboard-card">
+
+<div class="card-header bg-transparent border-0 pt-4">
+
+<h3 class="fw-bold">
+
+📝 Recent Scan Activity
+
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<div class="table-responsive">
+
+<table class="table table-dark table-hover align-middle">
+
+<thead>
+
+<tr>
+
+<th>Website</th>
+
+<th>Risk</th>
+
+<th>Score</th>
+
+<th>Date</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for scan in recent %}
+
+<tr>
+
+<td>
+
+{{ scan.url }}
+
+</td>
+
+<td>
+
+{% if scan.risk == "Safe" %}
+
+<span class="badge bg-success">
+
+Safe
+
+</span>
+
+{% elif scan.risk == "Medium" %}
+
+<span class="badge bg-warning text-dark">
+
+Medium
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+
+High
+
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<div class="progress">
+
+<div class="progress-bar
+bg-info"
+
+style="width: {{ scan.score }}%;">
+
+{{ scan.score }}%
+
+</div>
+
+</div>
+
+</td>
+
+<td>
+
+{{ scan.date }}
+
+</td>
+
+<td>
+
+<a href="{{ url_for('history.home') }}"
+class="btn btn-sm btn-primary">
+
+View
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const scoreCtx = document.getElementById("scoreChart");
+
+if(scoreCtx){
+
+new Chart(scoreCtx,{
+
+type:"line",
+
+data:{
+
+labels:{{ labels|tojson }},
+
+datasets:[{
+
+label:"Security Score",
+
+data:{{ scores|tojson }},
+
+borderColor:"#38BDF8",
+
+backgroundColor:"rgba(56,189,248,.2)",
+
+fill:true,
+
+tension:.4
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{display:false}
+
+}
+
+}
+
+});
+
+}
+
+const riskCtx=document.getElementById("riskChart");
+
+if(riskCtx){
+
+new Chart(riskCtx,{
+
+type:"doughnut",
+
+data:{
+
+labels:["Safe","Medium","High"],
+
+datasets:[{
+
+data:[
+
+{{ safe }},
+
+{{ medium }},
+
+{{ high }}
+
+],
+
+backgroundColor:[
+
+"#22C55E",
+
+"#FACC15",
+
+"#EF4444"
+
+]
+
+}]
+
+}
+
+});
+
+}
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,1422 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+SentinelX AI
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================
+        HERO SECTION
+========================== -->
+
+<section class="hero fade-in">
+
+<div class="container-fluid">
+
+<div class="row align-items-center">
+
+<!-- LEFT -->
+
+<div class="col-lg-6">
+
+<span class="badge bg-primary mb-4 px-3 py-2">
+
+🛡 AI Powered Cybersecurity Platform
+
+</span>
+
+<h1>
+
+Protect Your Digital Assets<br>
+
+with <span class="text-info">SentinelX AI</span>
+
+</h1>
+
+<p>
+
+Enterprise-grade website security analysis powered by Artificial
+Intelligence. Scan websites, inspect SSL certificates,
+detect vulnerabilities, analyze DNS, perform malware analysis,
+and generate professional reports—all from one platform.
+
+</p>
+
+<div class="hero-buttons mt-4">
+
+{% if current_user.is_authenticated %}
+
+<a href="{{ url_for('scanner.scan') }}"
+class="btn btn-primary btn-lg">
+
+<i class="bi bi-shield-check"></i>
+
+Start Scanning
+
+</a>
+
+<a href="{{ url_for('dashboard.home') }}"
+class="btn btn-outline-light btn-lg">
+
+<i class="bi bi-speedometer2"></i>
+
+Dashboard
+
+</a>
+
+{% else %}
+
+<a href="{{ url_for('auth.register') }}"
+class="btn btn-primary btn-lg">
+
+Create Free Account
+
+</a>
+
+<a href="{{ url_for('auth.login') }}"
+class="btn btn-outline-light btn-lg">
+
+Login
+
+</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="col-lg-6 mt-5 mt-lg-0">
+
+<div class="card glass shadow-heavy">
+
+<div class="card-body">
+
+<h3 class="mb-4">
+
+🛡 Security Operations Center
+
+</h3>
+
+<div class="row g-4">
+
+<div class="col-6">
+
+<div class="stats-card">
+
+<h2>99.2%</h2>
+
+<p>Detection Accuracy</p>
+
+</div>
+
+</div>
+
+<div class="col-6">
+
+<div class="stats-card">
+
+<h2>24/7</h2>
+
+<p>Monitoring</p>
+
+</div>
+
+</div>
+
+<div class="col-6">
+
+<div class="stats-card">
+
+<h2>18+</h2>
+
+<p>Security Modules</p>
+
+</div>
+
+</div>
+
+<div class="col-6">
+
+<div class="stats-card">
+
+<h2>AI</h2>
+
+<p>Recommendations</p>
+
+</div>
+
+</div>
+
+</div>
+
+<hr class="my-4">
+
+<div class="d-flex justify-content-between">
+
+<span>Security Status</span>
+
+<span class="text-success">
+
+<i class="bi bi-shield-fill-check"></i>
+
+Protected
+
+</span>
+
+</div>
+
+<div class="progress mt-3">
+
+<div
+class="progress-bar bg-success"
+style="width:96%">
+
+96%
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ==========================================
+            SECURITY MODULES
+=========================================== -->
+
+<section class="py-5 slide-up">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="badge bg-info mb-3">
+
+OUR SECURITY TOOLS
+
+</span>
+
+<h2 class="fw-bold">
+
+Everything You Need To Secure Your Infrastructure
+
+</h2>
+
+<p class="text-muted-light">
+
+SentinelX AI combines multiple cybersecurity tools into one unified platform.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<!-- Website Scanner -->
+
+<div class="col-lg-3 col-md-6">
+
+<div class="module-card">
+
+<div class="icon">
+
+<i class="bi bi-globe2"></i>
+
+</div>
+
+<h5>Website Scanner</h5>
+
+<p>
+
+Analyze websites for security headers,
+HTTPS configuration and vulnerabilities.
+
+</p>
+
+<a href="{{ url_for('scanner.scan') }}"
+class="btn btn-primary mt-3">
+
+Launch
+
+</a>
+
+</div>
+
+</div>
+
+<!-- Malware -->
+
+<div class="col-lg-3 col-md-6">
+
+<div class="module-card">
+
+<div class="icon">
+
+<i class="bi bi-virus"></i>
+
+</div>
+
+<h5>Malware Scanner</h5>
+
+<p>
+
+Upload suspicious files and perform
+AI-powered malware inspection.
+
+</p>
+
+<a href="{{ url_for('malware.home') }}"
+class="btn btn-primary mt-3">
+
+Launch
+
+</a>
+
+</div>
+
+</div>
+
+<!-- SSL -->
+
+<div class="col-lg-3 col-md-6">
+
+<div class="module-card">
+
+<div class="icon">
+
+<i class="bi bi-shield-lock"></i>
+
+</div>
+
+<h5>SSL Analyzer</h5>
+
+<p>
+
+Inspect SSL certificates,
+expiry dates and encryption quality.
+
+</p>
+
+<a href="{{ url_for('ssl.home') }}"
+class="btn btn-primary mt-3">
+
+Launch
+
+</a>
+
+</div>
+
+</div>
+
+<!-- WHOIS -->
+
+<div class="col-lg-3 col-md-6">
+
+<div class="module-card">
+
+<div class="icon">
+
+<i class="bi bi-search"></i>
+
+</div>
+
+<h5>WHOIS Lookup</h5>
+
+<p>
+
+Retrieve domain ownership,
+registration dates and registrar details.
+
+</p>
+
+<a href="{{ url_for('whois.home') }}"
+class="btn btn-primary mt-3">
+
+Launch
+
+</a>
+
+</div>
+
+</div>
+
+<!-- DNS -->
+
+<div class="col-lg-3 col-md-6">
+
+<div class="module-card">
+
+<div class="icon">
+
+<i class="bi bi-diagram-3"></i>
+
+</div>
+
+<h5>DNS Analyzer</h5>
+
+<p>
+
+Analyze DNS records,
+mail configuration and name servers.
+
+</p>
+
+<a href="{{ url_for('dns.home') }}"
+class="btn btn-primary mt-3">
+
+Launch
+
+</a>
+
+</div>
+
+</div>
+
+<!-- Port -->
+
+<div class="col-lg-3 col-md-6">
+
+<div class="module-card">
+
+<div class="icon">
+
+<i class="bi bi-hdd-network"></i>
+
+</div>
+
+<h5>Port Scanner</h5>
+
+<p>
+
+Discover open ports and
+potential attack surfaces.
+
+</p>
+
+<a href="{{ url_for('port.home') }}"
+class="btn btn-primary mt-3">
+
+Launch
+
+</a>
+
+</div>
+
+</div>
+
+<!-- WAF -->
+
+<div class="col-lg-3 col-md-6">
+
+<div class="module-card">
+
+<div class="icon">
+
+<i class="bi bi-shield-fill-check"></i>
+
+</div>
+
+<h5>WAF Detection</h5>
+
+<p>
+
+Identify Cloudflare,
+Sucuri, Akamai and other web firewalls.
+
+</p>
+
+<a href="{{ url_for('waf.home') }}"
+class="btn btn-primary mt-3">
+
+Launch
+
+</a>
+
+</div>
+
+</div>
+
+<!-- Password -->
+
+<div class="col-lg-3 col-md-6">
+
+<div class="module-card">
+
+<div class="icon">
+
+<i class="bi bi-key-fill"></i>
+
+</div>
+
+<h5>Password Analyzer</h5>
+
+<p>
+
+Evaluate password strength and
+receive security recommendations.
+
+</p>
+
+<a href="{{ url_for('password.home') }}"
+class="btn btn-primary mt-3">
+
+Launch
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ==========================================
+            WHY CHOOSE SENTINELX AI
+=========================================== -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="badge bg-success mb-3">
+
+WHY CHOOSE US
+
+</span>
+
+<h2 class="fw-bold">
+
+Enterprise Security Made Simple
+
+</h2>
+
+<p class="text-muted-light">
+
+SentinelX AI combines multiple cybersecurity solutions into one intelligent dashboard.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="feature-card h-100">
+
+<i class="bi bi-cpu-fill"></i>
+
+<h4>AI Powered Analysis</h4>
+
+<p>
+
+Every scan is intelligently analyzed to provide easy-to-understand
+security recommendations.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="feature-card h-100">
+
+<i class="bi bi-lightning-charge-fill"></i>
+
+<h4>Lightning Fast</h4>
+
+<p>
+
+Perform website analysis, malware inspection, DNS lookup,
+SSL validation and vulnerability checks within seconds.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="feature-card h-100">
+
+<i class="bi bi-shield-check"></i>
+
+<h4>Enterprise Grade</h4>
+
+<p>
+
+Designed with modern security practices to help developers,
+students and professionals identify security risks.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+            PLATFORM STATISTICS
+=========================================== -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="card glass shadow-heavy">
+
+<div class="card-body p-5">
+
+<div class="text-center mb-5">
+
+<h2>
+
+Platform Statistics
+
+</h2>
+
+<p>
+
+A complete cybersecurity platform in one dashboard.
+
+</p>
+
+</div>
+
+<div class="row text-center g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<div class="stats-card">
+
+<h2>12+</h2>
+
+<p>
+
+Security Modules
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="stats-card">
+
+<h2>99.2%</h2>
+
+<p>
+
+Detection Accuracy
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="stats-card">
+
+<h2>24/7</h2>
+
+<p>
+
+Availability
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="stats-card">
+
+<h2>AI</h2>
+
+<p>
+
+Security Intelligence
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+            HOW IT WORKS
+=========================================== -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="badge bg-warning mb-3">
+
+HOW IT WORKS
+
+</span>
+
+<h2 class="fw-bold">
+
+Secure Your Website In Three Simple Steps
+
+</h2>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="feature-card text-center h-100">
+
+<div class="icon mb-3">
+
+<i class="bi bi-globe2 display-4 text-info"></i>
+
+</div>
+
+<h4>
+
+1. Enter Target
+
+</h4>
+
+<p>
+
+Provide a website URL, upload a file,
+or choose a security module.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="feature-card text-center h-100">
+
+<div class="icon mb-3">
+
+<i class="bi bi-search-heart display-4 text-success"></i>
+
+</div>
+
+<h4>
+
+2. Analyze
+
+</h4>
+
+<p>
+
+SentinelX AI performs multiple
+security checks simultaneously.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="feature-card text-center h-100">
+
+<div class="icon mb-3">
+
+<i class="bi bi-file-earmark-check display-4 text-warning"></i>
+
+</div>
+
+<h4>
+
+3. Receive Report
+
+</h4>
+
+<p>
+
+Review vulnerabilities,
+AI recommendations,
+and export professional reports.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ==========================================
+            FEATURED CAPABILITIES
+=========================================== -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="badge bg-primary mb-3">
+
+ADVANCED FEATURES
+
+</span>
+
+<h2 class="fw-bold">
+
+Built for Modern Cybersecurity
+
+</h2>
+
+<p class="text-muted-light">
+
+Everything you need to identify threats, analyze risks, and protect digital assets.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<div class="feature-card text-center h-100">
+
+<i class="bi bi-speedometer2 display-3 text-info mb-3"></i>
+
+<h5>Real-Time Analysis</h5>
+
+<p>
+
+Instant website scanning with live security insights.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="feature-card text-center h-100">
+
+<i class="bi bi-robot display-3 text-primary mb-3"></i>
+
+<h5>AI Recommendations</h5>
+
+<p>
+
+Understand vulnerabilities with intelligent explanations.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="feature-card text-center h-100">
+
+<i class="bi bi-file-earmark-pdf display-3 text-danger mb-3"></i>
+
+<h5>Professional Reports</h5>
+
+<p>
+
+Generate downloadable PDF security reports.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="feature-card text-center h-100">
+
+<i class="bi bi-cloud-check display-3 text-success mb-3"></i>
+
+<h5>Cloud Ready</h5>
+
+<p>
+
+Designed for modern infrastructure and scalable deployments.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+            DASHBOARD PREVIEW
+=========================================== -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="card glass shadow-heavy">
+
+<div class="card-body p-5">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<span class="badge bg-info mb-3">
+
+SOC DASHBOARD
+
+</span>
+
+<h2 class="fw-bold">
+
+Everything in One Dashboard
+
+</h2>
+
+<p>
+
+Monitor scans, review vulnerabilities, inspect reports,
+and manage all cybersecurity tools from a unified interface.
+
+</p>
+
+<ul class="list-group mt-4">
+
+<li class="list-group-item">
+<i class="bi bi-check-circle-fill text-success me-2"></i>
+Real-time Scan History
+</li>
+
+<li class="list-group-item">
+<i class="bi bi-check-circle-fill text-success me-2"></i>
+Threat Score Analytics
+</li>
+
+<li class="list-group-item">
+<i class="bi bi-check-circle-fill text-success me-2"></i>
+AI Recommendations
+</li>
+
+<li class="list-group-item">
+<i class="bi bi-check-circle-fill text-success me-2"></i>
+Professional Reports
+</li>
+
+</ul>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="widget">
+
+<div class="widget-title">
+
+Dashboard Preview
+
+</div>
+
+<div class="row g-3">
+
+<div class="col-6">
+
+<div class="stats-card">
+
+<h2>152</h2>
+
+<p>Total Scans</p>
+
+</div>
+
+</div>
+
+<div class="col-6">
+
+<div class="stats-card">
+
+<h2>94%</h2>
+
+<p>Security Score</p>
+
+</div>
+
+</div>
+
+<div class="col-6">
+
+<div class="stats-card">
+
+<h2>11</h2>
+
+<p>Threats Found</p>
+
+</div>
+
+</div>
+
+<div class="col-6">
+
+<div class="stats-card">
+
+<h2>AI</h2>
+
+<p>Insights</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+            TESTIMONIALS
+=========================================== -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="badge bg-success mb-3">
+
+TRUSTED PLATFORM
+
+</span>
+
+<h2 class="fw-bold">
+
+Why Users Love SentinelX AI
+
+</h2>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="feature-card">
+
+<h5>⭐⭐⭐⭐⭐</h5>
+
+<p>
+
+"An impressive all-in-one cybersecurity toolkit with a clean interface and detailed reports."
+
+</p>
+
+<hr>
+
+<strong>Cybersecurity Student</strong>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="feature-card">
+
+<h5>⭐⭐⭐⭐⭐</h5>
+
+<p>
+
+"The malware scanner and SSL analyzer helped identify configuration issues within minutes."
+
+</p>
+
+<hr>
+
+<strong>Web Developer</strong>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="feature-card">
+
+<h5>⭐⭐⭐⭐⭐</h5>
+
+<p>
+
+"Professional design, useful tools, and AI-powered recommendations make security analysis simple."
+
+</p>
+
+<hr>
+
+<strong>Security Enthusiast</strong>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ==========================================
+            CALL TO ACTION
+=========================================== -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="card glass shadow-heavy">
+
+<div class="card-body text-center p-5">
+
+<span class="badge bg-primary mb-3">
+
+START TODAY
+
+</span>
+
+<h2 class="fw-bold mb-3">
+
+Secure Your Digital Assets with SentinelX AI
+
+</h2>
+
+<p class="text-muted-light mb-4">
+
+Perform advanced security scans, analyze vulnerabilities, inspect SSL certificates,
+detect malware, and generate AI-powered reports—all from one platform.
+
+</p>
+
+{% if current_user.is_authenticated %}
+
+<a href="{{ url_for('scanner.scan') }}"
+class="btn btn-primary btn-lg me-3">
+
+<i class="bi bi-shield-check"></i>
+
+Start Scanning
+
+</a>
+
+<a href="{{ url_for('dashboard.home') }}"
+class="btn btn-outline-light btn-lg">
+
+<i class="bi bi-speedometer2"></i>
+
+Go to Dashboard
+
+</a>
+
+{% else %}
+
+<a href="{{ url_for('auth.register') }}"
+class="btn btn-primary btn-lg me-3">
+
+Create Free Account
+
+</a>
+
+<a href="{{ url_for('auth.login') }}"
+class="btn btn-outline-light btn-lg">
+
+Login
+
+</a>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+                FAQ
+=========================================== -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="badge bg-info mb-3">
+
+FAQ
+
+</span>
+
+<h2 class="fw-bold">
+
+Frequently Asked Questions
+
+</h2>
+
+</div>
+
+<div class="accordion" id="faqAccordion">
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button" type="button"
+data-bs-toggle="collapse"
+data-bs-target="#faq1">
+
+Is SentinelX AI free to use?
+
+</button>
+
+</h2>
+
+<div id="faq1" class="accordion-collapse collapse show">
+
+<div class="accordion-body">
+
+Yes. SentinelX AI is designed as an educational and portfolio cybersecurity platform.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button collapsed"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#faq2">
+
+What security tools are included?
+
+</button>
+
+</h2>
+
+<div id="faq2" class="accordion-collapse collapse">
+
+<div class="accordion-body">
+
+Website Scanner, Malware Scanner, SSL Analyzer, WHOIS Lookup,
+DNS Analyzer, Port Scanner, WAF Detection, Password Analyzer,
+Email Security, CVE Lookup and more.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button collapsed"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#faq3">
+
+Can I export reports?
+
+</button>
+
+</h2>
+
+<div id="faq3" class="accordion-collapse collapse">
+
+<div class="accordion-body">
+
+Yes. Security reports can be exported for documentation and analysis.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+                FOOTER
+=========================================== -->
+
+<footer class="footer">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-lg-4">
+
+<h4 class="text-info">
+
+🛡 SentinelX AI
+
+</h4>
+
+<p>
+
+An AI-powered cybersecurity platform providing intelligent website,
+network, and malware security analysis.
+
+</p>
+
+</div>
+
+<div class="col-lg-4">
+
+<h5>
+
+Quick Links
+
+</h5>
+
+<ul class="list-unstyled">
+
+<li><a href="{{ url_for('main.home') }}">Home</a></li>
+
+{% if current_user.is_authenticated %}
+
+<li><a href="{{ url_for('dashboard.home') }}">Dashboard</a></li>
+
+<li><a href="{{ url_for('scanner.scan') }}">Scanner</a></li>
+
+{% else %}
+
+<li><a href="{{ url_for('auth.login') }}">Login</a></li>
+
+<li><a href="{{ url_for('auth.register') }}">Register</a></li>
+
+{% endif %}
+
+</ul>
+
+</div>
+
+<div class="col-lg-4">
+
+<h5>
+
+Platform
+
+</h5>
+
+<p>
+
+✔ AI Powered Security<br>
+✔ Malware Detection<br>
+✔ SSL & DNS Analysis<br>
+✔ PDF Reports<br>
+✔ Threat Intelligence
+
+</p>
+
+</div>
+
+</div>
+
+<hr class="my-4">
+
+<div class="text-center">
+
+<p class="mb-0">
+
+© 2026 SentinelX AI • Designed & Developed with ❤️ using Flask, Bootstrap & Python
+
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+{% endblock %}

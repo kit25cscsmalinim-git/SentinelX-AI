@@ -1,0 +1,187 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Password Security Analyzer
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-body">
+
+            <h2 class="mb-4">
+                🔐 Password Security Analyzer
+            </h2>
+
+            <form method="POST">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Enter Password
+                    </label>
+
+                    <input
+                        type="password"
+                        class="form-control form-control-lg"
+                        name="password"
+                        placeholder="Enter any password..."
+                        required>
+
+                </div>
+
+                <button
+                    class="btn btn-primary btn-lg">
+
+                    Analyze Password
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% if result %}
+
+    <div class="card shadow-lg border-0 mt-5">
+
+        <div class="card-header bg-dark text-white">
+
+            <h3>
+                🔍 Analysis Report
+            </h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <h4>
+
+                Strength :
+
+                {% if result.score >= 90 %}
+                    <span class="text-success">
+                        {{ result.strength }}
+                    </span>
+
+                {% elif result.score >= 70 %}
+                    <span class="text-primary">
+                        {{ result.strength }}
+                    </span>
+
+                {% elif result.score >= 50 %}
+                    <span class="text-warning">
+                        {{ result.strength }}
+                    </span>
+
+                {% else %}
+                    <span class="text-danger">
+                        {{ result.strength }}
+                    </span>
+
+                {% endif %}
+
+            </h4>
+
+            <div class="progress my-4" style="height:30px;">
+
+                <div
+                    class="progress-bar
+
+                    {% if result.score >= 90 %}
+                        bg-success
+
+                    {% elif result.score >= 70 %}
+                        bg-info
+
+                    {% elif result.score >= 50 %}
+                        bg-warning
+
+                    {% else %}
+                        bg-danger
+
+                    {% endif %}"
+
+                    style="width:{{ result.score }}%;">
+
+                    {{ result.score }}/100
+
+                </div>
+
+            </div>
+
+            <table class="table table-bordered">
+
+                <tr>
+
+                    <th>Password Score</th>
+
+                    <td>{{ result.score }}/100</td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Entropy</th>
+
+                    <td>{{ result.entropy }} bits</td>
+
+                </tr>
+
+                <tr>
+
+                    <th>Estimated Crack Time</th>
+
+                    <td>{{ result.crack_time }}</td>
+
+                </tr>
+
+            </table>
+
+            <h4 class="mt-4">
+
+                💡 Suggestions
+
+            </h4>
+
+            {% if result.suggestions %}
+
+                <ul>
+
+                    {% for suggestion in result.suggestions %}
+
+                        <li>{{ suggestion }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <div class="alert alert-success">
+
+                    Excellent password! No improvements needed.
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

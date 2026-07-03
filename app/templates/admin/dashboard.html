@@ -1,0 +1,221 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Admin Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<h2 class="mb-4">
+👨‍💼 SentinelX AI Admin Dashboard
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="card shadow border-0">
+
+<div class="card-body text-center">
+
+<h1>👥</h1>
+
+<h3>{{ total_users }}</h3>
+
+<p>Total Users</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow border-0">
+
+<div class="card-body text-center">
+
+<h1>🌐</h1>
+
+<h3>{{ total_scans }}</h3>
+
+<p>Website Scans</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow border-0">
+
+<div class="card-body text-center">
+
+<h1>🦠</h1>
+
+<h3>{{ malware_scans }}</h3>
+
+<p>Malware Scans</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow border-0">
+
+<div class="card-body text-center">
+
+<h1>⭐</h1>
+
+<h3>{{ avg_score }}%</h3>
+
+<p>Average Score</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<div class="row">
+
+<div class="col-lg-4">
+
+<div class="card shadow">
+
+<div class="card-header">
+
+👥 Recent Users
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-sm">
+
+<tr>
+
+<th>Email</th>
+
+</tr>
+
+{% for user in recent_users %}
+
+<tr>
+
+<td>{{ user.email }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card shadow">
+
+<div class="card-header">
+
+🌐 Recent Website Scans
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-sm">
+
+<tr>
+
+<th>Website</th>
+
+<th>Score</th>
+
+</tr>
+
+{% for scan in recent_scans %}
+
+<tr>
+
+<td>{{ scan.website }}</td>
+
+<td>{{ scan.score }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card shadow">
+
+<div class="card-header">
+
+🦠 Malware History
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-sm">
+
+<tr>
+
+<th>File</th>
+
+<th>Risk</th>
+
+</tr>
+
+{% for file in recent_malware %}
+
+<tr>
+
+<td>{{ file.filename }}</td>
+
+<td>{{ file.risk }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

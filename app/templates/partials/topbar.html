@@ -1,0 +1,51 @@
+<nav class="topbar">
+
+    <div class="topbar-left">
+
+        <h4 class="page-title">
+
+            {% block page_title %}
+            SentinelX AI
+            {% endblock %}
+
+        </h4>
+
+    </div>
+
+    <div class="topbar-right">
+
+        {% if current_user.is_authenticated %}
+
+        <span class="welcome-text">
+
+            <i class="bi bi-person-circle"></i>
+
+            Welcome,
+
+            <strong>{{ current_user.username }}</strong>
+
+        </span>
+
+        <a href="{{ url_for('auth.logout') }}"
+           class="btn btn-danger btn-sm ms-3">
+
+            <i class="bi bi-box-arrow-right"></i>
+
+            Logout
+
+        </a>
+
+        {% else %}
+
+        <a href="{{ url_for('auth.login') }}"
+           class="btn btn-primary btn-sm">
+
+            Login
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>

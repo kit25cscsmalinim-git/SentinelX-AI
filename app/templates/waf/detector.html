@@ -1,0 +1,118 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+WAF & Firewall Detection
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-body">
+
+            <h2>🛡 WAF & Firewall Detection</h2>
+
+            <form method="POST">
+
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}">
+
+                <div class="mt-4 mb-3">
+
+                    <input
+                        class="form-control form-control-lg"
+                        type="text"
+                        name="url"
+                        placeholder="example.com"
+                        required>
+
+                </div>
+
+                <button class="btn btn-primary">
+
+                    Detect WAF
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% if result %}
+
+        {% if result.error %}
+
+            <div class="alert alert-danger mt-5">
+
+                {{ result.error }}
+
+            </div>
+
+        {% else %}
+
+        <div class="card shadow-lg mt-5">
+
+            <div class="card-header bg-dark text-white">
+
+                <h3>🛡 WAF Detection Report</h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <table class="table table-bordered">
+
+                    <tr>
+                        <th>Website</th>
+                        <td>{{ result.url }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>HTTP Status</th>
+                        <td>{{ result.status }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Server</th>
+                        <td>{{ result.server }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>X-Powered-By</th>
+                        <td>{{ result.powered }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Detected WAF</th>
+                        <td>
+                            {% if result.waf == "Unknown" %}
+                                <span class="badge bg-warning text-dark">
+                                    Unknown
+                                </span>
+                            {% else %}
+                                <span class="badge bg-success">
+                                    {{ result.waf }}
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

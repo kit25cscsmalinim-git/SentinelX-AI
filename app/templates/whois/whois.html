@@ -1,0 +1,139 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}WHOIS Lookup{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-body p-5">
+
+           <div class="text-center mb-5 fade-in">
+
+<div style="font-size:70px;">
+🌍
+</div>
+
+<h2 class="fw-bold">
+
+WHOIS Domain Lookup
+
+</h2>
+
+<p class="text-muted">
+
+Retrieve domain ownership, registrar information, expiration dates and DNS details.
+
+</p>
+
+</div>
+
+            <form method="POST">
+
+                <div class="input-group">
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="domain"
+                        placeholder="example.com"
+                        required>
+
+                    <button class="btn btn-primary px-5">
+
+<i class="bi bi-search me-2"></i>
+
+Lookup Domain
+
+</button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% if result %}
+
+        {% if result.success %}
+
+        <div class="card dashboard-card mt-5 shadow-lg border-0 fade-in"></div>
+
+            <div class="card-header bg-dark text-white">
+
+                WHOIS Information
+
+            </div>
+
+            <div class="card-body">
+                <div class="text-center mb-4">
+
+<span class="badge bg-success fs-5">
+
+DOMAIN VERIFIED
+
+</span>
+
+</div>
+
+                <table class="table table-hover align-middle"></table>
+                    <tr>
+                        <th>Domain</th>
+                        <td>{{ result.domain }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Registrar</th>
+                        <td>{{ result.registrar }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Creation Date</th>
+                        <td>{{ result.creation_date }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Expiry Date</th>
+                        <td>{{ result.expiration_date }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Name Servers</th>
+                        <td>{{ result.name_servers }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Email</th>
+                        <td>{{ result.emails }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Country</th>
+                        <td>{{ result.country }}</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="alert alert-danger shadow-lg mt-4"></div>
+
+            {{ result.error }}
+
+        </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,219 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+HTTP Security Header Analyzer
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body">
+
+<h2>🛡 HTTP Security Header Analyzer</h2>
+
+<form method="POST">
+
+<input
+type="hidden"
+name="csrf_token"
+value="{{ csrf_token() }}">
+
+<div class="mt-4 mb-3">
+
+<input
+class="form-control form-control-lg"
+type="text"
+name="url"
+placeholder="example.com"
+required>
+
+</div>
+
+<button class="btn btn-primary">
+
+Analyze Headers
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% if result %}
+
+{% if result.error %}
+
+<div class="alert alert-danger mt-5">
+
+{{ result.error }}
+
+</div>
+
+{% else %}
+
+<div class="card shadow-lg mt-5">
+
+<div class="card-header bg-dark text-white">
+
+<h3>
+
+HTTP Security Report
+
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Website</th>
+
+<td>{{ result.url }}</td>
+
+</tr>
+
+<tr>
+
+<th>Status</th>
+
+<td>{{ result.status }}</td>
+
+</tr>
+
+<tr>
+
+<th>Server</th>
+
+<td>{{ result.server }}</td>
+
+</tr>
+
+<tr>
+
+<th>HTTPS</th>
+
+<td>{{ "✅ Enabled" if result.https else "❌ Disabled" }}</td>
+
+</tr>
+
+<tr>
+
+<th>HSTS</th>
+
+<td>{{ "✅" if result.hsts else "❌" }}</td>
+
+</tr>
+
+<tr>
+
+<th>CSP</th>
+
+<td>{{ "✅" if result.csp else "❌" }}</td>
+
+</tr>
+
+<tr>
+
+<th>X-Frame-Options</th>
+
+<td>{{ "✅" if result.xframe else "❌" }}</td>
+
+</tr>
+
+<tr>
+
+<th>X-Content-Type-Options</th>
+
+<td>{{ "✅" if result.xcontent else "❌" }}</td>
+
+</tr>
+
+<tr>
+
+<th>Referrer Policy</th>
+
+<td>{{ "✅" if result.referrer else "❌" }}</td>
+
+</tr>
+
+<tr>
+
+<th>Permissions Policy</th>
+
+<td>{{ "✅" if result.permissions else "❌" }}</td>
+
+</tr>
+
+<tr>
+
+<th>X-Powered-By</th>
+
+<td>{{ result.powered_by }}</td>
+
+</tr>
+
+<tr>
+
+<th>Security Score</th>
+
+<td>{{ result.score }}/100</td>
+
+</tr>
+
+<tr>
+
+<th>Risk</th>
+
+<td>{{ result.risk }}</td>
+
+</tr>
+
+</table>
+
+<h4 class="mt-4">
+
+🤖 AI Recommendations
+
+</h4>
+
+{% if result.recommendations %}
+
+<ul>
+
+{% for rec in result.recommendations %}
+
+<li>{{ rec }}</li>
+
+{% endfor %}
+
+</ul>
+
+{% else %}
+
+<div class="alert alert-success">
+
+Excellent HTTP Security Configuration.
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+{% endif %}
+
+{% endif %}
+
+</div>
+
+{% endblock %}

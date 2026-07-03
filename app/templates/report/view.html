@@ -1,0 +1,183 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Security Report
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-header bg-dark text-white">
+
+<h2>
+
+🛡 SentinelX AI Report
+
+</h2>
+
+</div>
+
+<div class="card-body">
+
+<h4>{{ scan.website }}</h4>
+
+<hr>
+
+<table class="table">
+
+<tr>
+<th>Security Score</th>
+<td>{{ scan.score }}/100</td>
+</tr>
+
+<tr>
+<th>Risk</th>
+<td>{{ scan.risk }}</td>
+</tr>
+
+<tr>
+<th>HTTPS</th>
+<td>
+
+{% if scan.https %}
+
+✅ Enabled
+
+{% else %}
+
+❌ Disabled
+
+{% endif %}
+
+</td>
+</tr>
+
+<tr>
+<th>Server</th>
+<td>{{ scan.server }}</td>
+</tr>
+
+<tr>
+<th>HSTS</th>
+
+<td>
+
+{% if scan.hsts %}
+
+✅ Present
+
+{% else %}
+
+❌ Missing
+
+{% endif %}
+
+</td>
+
+</tr>
+
+<tr>
+<th>CSP</th>
+
+<td>
+
+{% if scan.csp %}
+
+✅ Present
+
+{% else %}
+
+❌ Missing
+
+{% endif %}
+
+</td>
+
+</tr>
+
+<tr>
+<th>X-Frame</th>
+
+<td>
+
+{% if scan.xframe %}
+
+✅ Present
+
+{% else %}
+
+❌ Missing
+
+{% endif %}
+
+</td>
+
+</tr>
+
+<tr>
+<th>X-Content</th>
+
+<td>
+
+{% if scan.xcontent %}
+
+✅ Present
+
+{% else %}
+
+❌ Missing
+
+{% endif %}
+
+</td>
+
+</tr>
+
+</table>
+
+<hr>
+
+<h4>
+
+🤖 AI Recommendation
+
+</h4>
+
+{% if scan.score >= 90 %}
+
+<div class="alert alert-success">
+
+Excellent security posture.
+No major vulnerabilities detected.
+
+</div>
+
+{% elif scan.score >=70 %}
+
+<div class="alert alert-warning">
+
+Some security improvements are recommended.
+
+</div>
+
+{% else %}
+
+<div class="alert alert-danger">
+
+Critical issues detected.
+Immediate remediation is advised.
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

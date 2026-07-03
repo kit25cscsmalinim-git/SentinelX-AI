@@ -1,0 +1,1 @@
+This is a harmless sample file for testing the SentinelX AI Malware Scanner.

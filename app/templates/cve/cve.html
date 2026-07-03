@@ -1,0 +1,93 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}CVE Lookup{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h2>
+
+🦠 CVE Vulnerability Lookup
+
+</h2>
+
+<form method="POST">
+
+<div class="input-group mt-4">
+
+<input
+type="text"
+name="server"
+class="form-control"
+placeholder="Apache, nginx, IIS"
+required>
+
+<button
+class="btn btn-danger">
+
+Search
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+{% if results %}
+
+<div class="card mt-5 shadow">
+
+<div class="card-header">
+
+Known Vulnerabilities
+
+</div>
+
+<div class="card-body">
+
+{% for cve in results %}
+
+<div class="border rounded p-3 mb-3">
+
+<h5 class="text-danger">
+
+{{ cve.id }}
+
+</h5>
+
+<p>
+
+{{ cve.description }}
+
+</p>
+
+<small>
+
+Published:
+
+{{ cve.published }}
+
+</small>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

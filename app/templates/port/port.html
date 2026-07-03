@@ -1,0 +1,153 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Port Scanner
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="card shadow border-0">
+
+<div class="card-body">
+
+<h2 class="mb-4">
+🚪 Port Scanner
+</h2>
+
+<form method="POST">
+
+<div class="input-group">
+
+<input
+type="text"
+name="host"
+class="form-control"
+placeholder="example.com or https://example.com"
+required>
+
+<button
+class="btn btn-primary">
+
+Scan
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+{% if result %}
+
+{% if result.success %}
+
+<div class="card shadow mt-5">
+
+<div class="card-header">
+
+<h4>
+
+Scan Result
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<p>
+
+<strong>Host:</strong>
+
+{{ result.host }}
+
+</p>
+
+<p>
+
+<strong>IP:</strong>
+
+{{ result.ip }}
+
+</p>
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+
+<th>Port</th>
+
+<th>Service</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for port in result.results %}
+
+<tr>
+
+<td>{{ port.port }}</td>
+
+<td>{{ port.service }}</td>
+
+<td>
+
+{% if port.status=="Open" %}
+
+<span class="badge bg-success">
+
+Open
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+
+Closed
+
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-danger mt-4">
+
+{{ result.error }}
+
+</div>
+
+{% endif %}
+
+{% endif %}
+
+</div>
+
+{% endblock %}
